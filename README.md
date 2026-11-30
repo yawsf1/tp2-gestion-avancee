@@ -1,4 +1,4 @@
-# Plateforme universitaire des apprenants
+# Application de suivi académique
 
 ## Fonctionnalités
 
