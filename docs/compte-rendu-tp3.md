@@ -138,44 +138,56 @@ on:
     tags: ["v*"]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 concurrency:
   group: pages
   cancel-in-progress: true
 
 jobs:
-  build:
+  deploy:
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
+        with:
+          node-version: 22
       - run: npm run check
       - run: npm test
       - run: |
-          mkdir public
+          mkdir -p public
           cp index.html app.js validation.js style.css public/
-      - uses: actions/upload-pages-artifact@v3
+      - uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453
         with:
-          path: public
-
-  deploy:
-    needs: build
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - uses: actions/deploy-pages@v4
-        id: deployment
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./public
+          publish_branch: gh-pages
+          force_orphan: true
 ```
 
 Points importants :
 
-- `needs: build` garantit que le site n'est jamais publié si les tests échouent ;
-- le job `deploy` possède les permissions minimales `pages: write` et `id-token: write` ;
+- la vérification et les tests précèdent la publication : le site n'est jamais mis à jour
+  si les contrôles échouent ;
+- `contents: write` permet au `GITHUB_TOKEN` de pousser sur la branche `gh-pages` ;
 - `concurrency` annule un déploiement obsolète si un nouveau push arrive ;
+- `force_orphan` maintient un historique de déploiement léger (un seul commit) ;
 - le site est statique : seuls `index.html`, `app.js`, `validation.js` et `style.css` sont
-  copiés dans l'artefact.
+  copiés dans `public/`.
+
+### Source de publication
+
+La source configurée dans **Settings → Pages** est la branche `gh-pages` (option *Deploy
+from a branch*). Le workflow pousse le site sur cette branche, puis GitHub Pages le sert.
+Ce choix évite de dépendre de l'environnement `github-pages` et d'un jeton
+d'administration : le `GITHUB_TOKEN` du workflow suffit.
+
+Le déploiement officiel par artefact (`actions/upload-pages-artifact` +
+`actions/deploy-pages`) avait d'abord été essayé. Il exige que la source Pages soit
+« GitHub Actions » ; comme le dépôt était configuré sur `gh-pages` et qu'aucun jeton
+d'administration n'était disponible pour modifier ce réglage, le pipeline a été basculé
+vers la publication par branche, qui ne demande aucune intervention manuelle.
 
 ## 7. Versionnement et release
 
@@ -197,9 +209,10 @@ déploiement de la version correspondante.
 | --- | --- |
 | Tests locaux | 6/6 réussis |
 | Vérification syntaxique | Réussie |
-| Workflow CI | Voir l'onglet Actions du dépôt |
-| Workflow CD | Voir l'onglet Actions et l'environnement `github-pages` |
-| URL publiée | <https://yawsf1.github.io/tp2-gestion-avancee/> |
+| Workflow CI | Vert sur `develop` et `main` (runs 47698432353 et 47698565975) |
+| Workflow CD | Vert (run [47699349575](https://github.com/yawsf1/tp2-gestion-avancee/actions/runs/47699349575)) |
+| Déploiement Pages | Build `gh-pages` réussi (run 47699366223) |
+| URL publiée | <https://yawsf1.github.io/tp2-gestion-avancee/> — HTTP 200 |
 
 ## 9. Réponses aux questions
 
