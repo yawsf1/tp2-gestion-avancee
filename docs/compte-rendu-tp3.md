@@ -210,7 +210,7 @@ déploiement de la version correspondante.
 | Tests locaux | 6/6 réussis |
 | Vérification syntaxique | Réussie |
 | Workflow CI | Vert sur `develop` et `main` (runs 47698432353 et 47698565975) |
-| Workflow CD | Vert (run [47699349575](https://github.com/yawsf1/tp2-gestion-avancee/actions/runs/47699349575)) |
+| Workflow CD | Vert (runs [47699349575](https://github.com/yawsf1/tp2-gestion-avancee/actions/runs/47699349575) et [47700796505](https://github.com/yawsf1/tp2-gestion-avancee/actions/runs/47700796505)) |
 | CD sur tag `v1.1.0` | Vert (run [47699951066](https://github.com/yawsf1/tp2-gestion-avancee/actions/runs/47699951066)) |
 | Déploiement Pages | Build `gh-pages` réussi (run 47699366223 puis 47699977552) |
 | URL publiée | <https://yawsf1.github.io/tp2-gestion-avancee/> — HTTP 200 |

@@ -97,7 +97,7 @@ from a branch**). Le workflow met cette branche à jour à chaque livraison ; Gi
 sert ensuite automatiquement. Cette approche fonctionne avec les droits par défaut du
 `GITHUB_TOKEN`, sans jeton d'administration ni environnement `github-pages`.
 
-Dernier déploiement vérifié : run [47699349575](https://github.com/yawsf1/tp2-gestion-avancee/actions/runs/47699349575),
+Dernier déploiement vérifié : run [47700796505](https://github.com/yawsf1/tp2-gestion-avancee/actions/runs/47700796505),
 site disponible en HTTP 200 sur <https://yawsf1.github.io/tp2-gestion-avancee/>.
 
 ## Stratégie Git
