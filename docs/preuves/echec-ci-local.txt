@@ -1,0 +1,126 @@
+$ npm test   # simulation volontaire de regression
+
+> gestion-apprenants@1.1.0 test
+> node --test
+
+TAP version 13
+# Subtest: accepte un nom valide
+ok 1 - accepte un nom valide
+  ---
+  duration_ms: 4.621971
+  ...
+# Subtest: refuse une chaîne vide
+not ok 2 - refuse une chaîne vide
+  ---
+  duration_ms: 5.251098
+  location: '/home/youssef-laayadi/tp2-gestion-avancee/tests/validation.test.js:9:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    true !== false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/youssef-laayadi/tp2-gestion-avancee/tests/validation.test.js:10:10)
+    Test.runInAsyncScope (node:async_hooks:206:9)
+    Test.run (node:internal/test_runner/test:796:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:526:18)
+    Test.postRun (node:internal/test_runner/test:889:19)
+    Test.run (node:internal/test_runner/test:835:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:526:7)
+  ...
+# Subtest: refuse un nom avec un seul caractère
+not ok 3 - refuse un nom avec un seul caractère
+  ---
+  duration_ms: 0.52288
+  location: '/home/youssef-laayadi/tp2-gestion-avancee/tests/validation.test.js:13:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    true !== false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/youssef-laayadi/tp2-gestion-avancee/tests/validation.test.js:14:10)
+    Test.runInAsyncScope (node:async_hooks:206:9)
+    Test.run (node:internal/test_runner/test:796:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:526:18)
+    Test.postRun (node:internal/test_runner/test:889:19)
+    Test.run (node:internal/test_runner/test:835:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:526:7)
+  ...
+# Subtest: refuse les espaces seuls
+not ok 4 - refuse les espaces seuls
+  ---
+  duration_ms: 0.644263
+  location: '/home/youssef-laayadi/tp2-gestion-avancee/tests/validation.test.js:17:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    true !== false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/youssef-laayadi/tp2-gestion-avancee/tests/validation.test.js:18:10)
+    Test.runInAsyncScope (node:async_hooks:206:9)
+    Test.run (node:internal/test_runner/test:796:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:526:18)
+    Test.postRun (node:internal/test_runner/test:889:19)
+    Test.run (node:internal/test_runner/test:835:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:526:7)
+  ...
+# Subtest: accepte un nom entouré d'espaces
+ok 5 - accepte un nom entouré d'espaces
+  ---
+  duration_ms: 0.380078
+  ...
+# Subtest: refuse une valeur qui n'est pas une chaîne
+not ok 6 - refuse une valeur qui n'est pas une chaîne
+  ---
+  duration_ms: 0.806897
+  location: '/home/youssef-laayadi/tp2-gestion-avancee/tests/validation.test.js:25:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    true !== false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/youssef-laayadi/tp2-gestion-avancee/tests/validation.test.js:26:10)
+    Test.runInAsyncScope (node:async_hooks:206:9)
+    Test.run (node:internal/test_runner/test:796:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:526:18)
+    Test.postRun (node:internal/test_runner/test:889:19)
+    Test.run (node:internal/test_runner/test:835:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:526:7)
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 2
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 310.548493
+EXIT_CODE=1

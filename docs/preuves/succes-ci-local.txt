@@ -1,0 +1,46 @@
+$ npm test   # apres restauration de la bonne fonction
+
+> gestion-apprenants@1.1.0 test
+> node --test
+
+TAP version 13
+# Subtest: accepte un nom valide
+ok 1 - accepte un nom valide
+  ---
+  duration_ms: 2.355694
+  ...
+# Subtest: refuse une chaîne vide
+ok 2 - refuse une chaîne vide
+  ---
+  duration_ms: 0.549154
+  ...
+# Subtest: refuse un nom avec un seul caractère
+ok 3 - refuse un nom avec un seul caractère
+  ---
+  duration_ms: 0.48018
+  ...
+# Subtest: refuse les espaces seuls
+ok 4 - refuse les espaces seuls
+  ---
+  duration_ms: 0.219052
+  ...
+# Subtest: accepte un nom entouré d'espaces
+ok 5 - accepte un nom entouré d'espaces
+  ---
+  duration_ms: 0.199918
+  ...
+# Subtest: refuse une valeur qui n'est pas une chaîne
+ok 6 - refuse une valeur qui n'est pas une chaîne
+  ---
+  duration_ms: 0.152806
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 176.849946
+EXIT_CODE=0
