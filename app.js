@@ -8,7 +8,10 @@ function ajouterapprenant() {
   }
 
   const element = document.createElement("li");
-  element.textContent = nom;
+  const nomAffiche = document.createElement("span");
+  nomAffiche.className = "nom";
+  nomAffiche.textContent = nom;
+  element.appendChild(nomAffiche);
 
   const bouton = document.createElement("button");
   bouton.textContent = "Supprimer";
@@ -19,9 +22,21 @@ function ajouterapprenant() {
   element.appendChild(bouton);
   document.getElementById("liste").appendChild(element);
   champ.value = "";
+  champ.focus();
+  rechercherApprenant();
 }
 
 function supprimerapprenant(bouton) {
   bouton.parentElement.remove();
+  rechercherApprenant();
 }
-// fdhjadhkjdh
+
+function rechercherApprenant() {
+  const terme = document.getElementById("recherche").value.trim().toLowerCase();
+  const apprenants = document.querySelectorAll("#liste li");
+
+  apprenants.forEach((apprenant) => {
+    const nom = apprenant.querySelector(".nom").textContent.toLowerCase();
+    apprenant.hidden = terme !== "" && !nom.includes(terme);
+  });
+}
