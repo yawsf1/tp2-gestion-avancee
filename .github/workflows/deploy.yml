@@ -6,20 +6,19 @@ on:
     tags: ["v*"]
   workflow_dispatch:
 
+# La branche gh-pages est la source configurée dans les paramètres du dépôt.
+# Le déploiement se fait donc par un push sur cette branche avec GITHUB_TOKEN.
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: pages
   cancel-in-progress: true
 
 jobs:
-  build:
-    name: Vérifier et préparer le site
+  deploy:
+    name: Vérifier et publier le site
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      pages: write
     steps:
       - name: Récupérer le code
         uses: actions/checkout@v4
@@ -37,28 +36,14 @@ jobs:
 
       - name: Préparer les fichiers du site
         run: |
-          mkdir public
+          mkdir -p public
           cp index.html app.js validation.js style.css public/
 
-      - name: Configurer GitHub Pages
-        uses: actions/configure-pages@v5
-
-      - name: Préparer l'artefact Pages
-        uses: actions/upload-pages-artifact@v3
+      - name: Publier sur la branche gh-pages
+        uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453
         with:
-          path: public
-
-  deploy:
-    name: Publier le site
-    needs: build
-    runs-on: ubuntu-latest
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Déployer sur GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./public
+          publish_branch: gh-pages
+          force_orphan: true
+          commit_message: "deploy: ${{ github.ref_name }} (${{ github.sha }})"
