@@ -189,6 +189,10 @@ Le déploiement officiel par artefact (`actions/upload-pages-artifact` +
 d'administration n'était disponible pour modifier ce réglage, le pipeline a été basculé
 vers la publication par branche, qui ne demande aucune intervention manuelle.
 
+Remarque : lorsqu'un push sur `main` et un tag sont publiés presque simultanément,
+`concurrency` annule le run le plus ancien au profit du plus récent. C'est le comportement
+attendu : le dernier run publie l'état courant du dépôt.
+
 ## 7. Versionnement et release
 
 Les tags suivent le versionnement sémantique :
